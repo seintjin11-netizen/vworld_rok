@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "Yeongilman harbor entrance to exit TSS route",
+    "version": "2026-06-09",
+    "coordinate_order": "longitude, latitude",
+    "warning": "Visual guideline only. Not for navigation.",
+    "description": "Guide route for unloaded vessels departing from the Yeongilman harbor entrance toward the exit TSS."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "route_group": "yeongil_harbor_exit_tss",
+        "route_name": "YEONGIL_HARBOR_ENTRANCE_TO_EXIT_TSS",
+        "display_name": "항만 입구 → 퇴항 TSS",
+        "description": "Unloaded vessel guide route from Yeongilman harbor entrance to the exit traffic separation scheme.",
+        "label_coordinate": [129.43586, 36.11828],
+        "color": "#f0c33c",
+        "width": 5,
+        "dash": false,
+        "waypoint_labels": [
+          "영일만항 입구",
+          "퇴항 TSS"
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [129.440559, 36.114439],
+          [129.431161, 36.122111],
+          [129.436223, 36.125308],
+          [129.4399754 , 36.1290124],
+          [129.4410, 36.12962]
+        ]
+      }
+    }
+  ]
+}

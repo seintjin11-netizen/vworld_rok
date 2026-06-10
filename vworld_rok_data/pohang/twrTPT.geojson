@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "twrTPT",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "RCID": 404, "PRIM": 3, "GRUP": 2, "OBJL": 152, "RVER": 1, "AGEN": 280, "FIDN": 1077580, "FIDS": 12001, "LNAM": "01180010714C2EE1", "LNAM_REFS": null, "FFPT_RIND": null, "CATTRK": 2, "DATEND": null, "DATSTA": null, "DRVAL1": null, "DRVAL2": null, "ORIENT": 86.0, "QUASOU": null, "SOUACC": null, "STATUS": null, "TECSOU": null, "TRAFIC": 4, "VERDAT": null, "INFORM": "Passage", "NINFOM": "항로", "NTXTDS": null, "SCAMAX": null, "SCAMIN": null, "TXTDSC": null, "RECDAT": null, "RECIND": null, "SORDAT": null, "SORIND": null }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 129.434936099999987, 36.0240253 ], [ 129.433333299999987, 36.0266667 ], [ 129.4239148, 36.0258347 ], [ 129.4239148, 36.0231096 ], [ 129.434936099999987, 36.0240253 ] ] ] } },
+{ "type": "Feature", "properties": { "RCID": 408, "PRIM": 3, "GRUP": 2, "OBJL": 152, "RVER": 1, "AGEN": 280, "FIDN": 208553, "FIDS": 19001, "LNAM": "011800032EA94A39", "LNAM_REFS": null, "FFPT_RIND": null, "CATTRK": 2, "DATEND": null, "DATSTA": null, "DRVAL1": null, "DRVAL2": null, "ORIENT": 310.0, "QUASOU": null, "SOUACC": null, "STATUS": null, "TECSOU": null, "TRAFIC": 4, "VERDAT": null, "INFORM": null, "NINFOM": null, "NTXTDS": null, "SCAMAX": null, "SCAMIN": null, "TXTDSC": null, "RECDAT": null, "RECIND": null, "SORDAT": null, "SORIND": null }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 129.4710278, 36.0783333 ], [ 129.4710833, 36.0846667 ], [ 129.4631944, 36.0880003 ], [ 129.4606111, 36.0940278 ], [ 129.4553889, 36.0925556 ], [ 129.46375, 36.0729722 ], [ 129.4710278, 36.0783333 ] ] ] } }
+]
+}

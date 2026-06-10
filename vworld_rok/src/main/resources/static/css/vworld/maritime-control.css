@@ -1,0 +1,1130 @@
+/* ==========================================================================
+   Maritime Control UI
+   VWorld/Cesium 화면 위에 올라가는 관제형 UI 스타일 모음
+   JSP에서 기능 마크업만 남기고, 화면 톤/간격/상태 표현은 여기서 관리
+   ========================================================================== */
+
+:root {
+    /* 전체 UI 기준 컬러. 바다/항로 화면과 충돌하지 않도록 차분한 남청 계열 사용 */
+    --ui-ink: #102033;
+    --ui-muted: #64758a;
+    --ui-subtle: #8ba0b5;
+    --ui-accent: #0d6f9f;
+    --ui-accent-strong: #0a557f;
+    --ui-accent-soft: #e7f6fb;
+    --ui-border: rgba(132, 157, 178, 0.36);
+    --ui-card-border: rgba(173, 194, 211, 0.58);
+    --ui-surface: rgba(246, 251, 253, 0.94);
+    --ui-card: rgba(255, 255, 255, 0.92);
+    --ui-shadow: 0 20px 54px rgba(4, 17, 31, 0.28);
+    --toolbar-height: 64px;
+    --footer-safe-area: 42px;
+    --drawer-width: min(410px, calc(100vw - 28px));
+}
+
+/* 문서 기본값. 지도 앱이라 스크롤은 막고 지도 영역이 전체 화면을 점유 */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "SUIT", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    color: var(--ui-ink);
+}
+
+#wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #071624;
+}
+
+/* 상단 관제 헤더. 기존 하얀 바보다 지도 위 HUD 느낌이 나도록 어두운 glass 톤 적용 */
+#toolbar {
+    min-height: var(--toolbar-height);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+    padding: 9px 16px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(97, 141, 168, 0.28);
+    background:
+        linear-gradient(135deg, rgba(4, 18, 31, 0.96), rgba(11, 43, 64, 0.92)),
+        radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.18), transparent 34%);
+    box-shadow: 0 10px 28px rgba(3, 12, 20, 0.26);
+    backdrop-filter: blur(14px);
+    z-index: 25;
+}
+
+/* 드로어 슬롯으로 이동하기 전 원본 버튼들은 툴바에서 숨김. 기능 연결용 DOM이라 삭제 금지 */
+#toolbar > :not(.toolbar-brand):not(.toolbar-nav) {
+    display: none !important;
+}
+
+.toolbar-brand {
+    min-width: 238px;
+    display: grid;
+    gap: 1px;
+    line-height: 1.1;
+}
+
+.brand-kicker {
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+}
+
+.toolbar-brand strong {
+    color: #f8fbff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+}
+
+.toolbar-subtitle {
+    color: #a9bfd1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.toolbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#toolbar button {
+    cursor: pointer;
+}
+
+.toolbar-nav button {
+    min-width: 82px;
+    border: 1px solid rgba(156, 190, 212, 0.34);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #dbeafe;
+    padding: 9px 17px;
+    font-weight: 900;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(2, 10, 18, 0.18);
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, color 160ms ease;
+}
+
+.toolbar-nav button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(125, 211, 252, 0.62);
+    background: rgba(14, 105, 150, 0.34);
+    color: #ffffff;
+}
+
+.toolbar-nav button.active {
+    background: linear-gradient(135deg, #0e7490, #0d5c8f);
+    border-color: rgba(125, 211, 252, 0.92);
+    color: #ffffff;
+}
+
+/* 북극항로별 폭/색/투명도 카드 묶음. 각 항로가 독립 설정을 가지도록 세로 카드형으로 배치 */
+.route-corridor-controls {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid #c8dae7;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #eef8fc, #f8fcff);
+    font-size: 12px;
+}
+
+/* 기존 상단 컨트롤 묶음. 드로어로 이동된 뒤에는 카드 내부 설정 행처럼 보이게 처리 */
+.nm-circle-controls,
+.ship-zone-controls {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    border: 1px solid #c8dae7;
+    border-radius: 10px;
+    background: #eef8fc;
+    font-size: 12px;
+}
+
+.route-corridor-controls.active {
+    display: flex;
+}
+
+.nm-circle-controls.active,
+.ship-zone-controls.active {
+    display: inline-flex;
+}
+
+.route-corridor-controls input,
+.nm-circle-controls input,
+.ship-zone-controls input {
+    width: 56px;
+    padding: 5px 6px;
+    box-sizing: border-box;
+    border: 1px solid #d7e3ec;
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--ui-ink);
+    font-weight: 700;
+}
+
+.route-corridor-controls input[type="color"],
+.nm-circle-controls input[type="color"],
+.ship-zone-controls input[type="color"] {
+    width: 38px;
+    height: 30px;
+    padding: 2px;
+}
+
+.route-corridor-controls input.alpha-input,
+.nm-circle-controls input.alpha-input {
+    width: 50px;
+}
+
+.route-settings-card {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid rgba(188, 211, 225, 0.9);
+    border-radius: 13px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(236, 248, 253, 0.92)),
+        radial-gradient(circle at 100% 0%, rgba(14, 116, 144, 0.10), transparent 36%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    transition: border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.route-settings-card.active {
+    border-color: rgba(13, 111, 159, 0.55);
+    background:
+        linear-gradient(135deg, rgba(244, 252, 255, 0.98), rgba(228, 247, 252, 0.94)),
+        radial-gradient(circle at 100% 0%, rgba(13, 111, 159, 0.16), transparent 40%);
+}
+
+.route-settings-card.control-disabled::after {
+    margin-top: 0;
+}
+
+.route-settings-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.route-settings-head strong {
+    color: #12283b;
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.route-settings-head small {
+    color: #6d7e8e;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+
+.route-settings-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.route-settings-fields label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: #425569;
+    font-weight: 900;
+}
+
+.route-settings-fields input {
+    width: 100%;
+    min-width: 0;
+}
+
+.route-settings-fields input[type="color"] {
+    width: 100%;
+}
+
+/* 좌측 슬라이드 패널. 지도 위에 떠 있는 관제 콘솔 느낌으로 유지 */
+.control-drawer {
+    position: fixed;
+    top: calc(var(--toolbar-height) + 12px);
+    left: 14px;
+    bottom: var(--footer-safe-area);
+    z-index: 20;
+    width: var(--drawer-width);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ui-border);
+    border-radius: 22px;
+    background:
+        linear-gradient(180deg, rgba(246, 251, 253, 0.96), rgba(235, 244, 249, 0.92)),
+        radial-gradient(circle at 0% 0%, rgba(14, 116, 144, 0.12), transparent 42%);
+    box-shadow: var(--ui-shadow);
+    transform: translateX(calc(-100% - 24px));
+    transition: transform 240ms cubic-bezier(.2, .85, .25, 1);
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+}
+
+.control-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #d6e4ee;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(226, 242, 249, 0.94)),
+        radial-gradient(circle at 100% 0%, rgba(13, 111, 159, 0.16), transparent 38%);
+}
+
+.drawer-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #60758a;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.10em;
+}
+
+.drawer-header strong {
+    color: #102033;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.drawer-close {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #c8dae6;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    color: #203142;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.drawer-close:hover {
+    background: #ffffff;
+    border-color: #9bc6dc;
+}
+
+.drawer-body {
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.drawer-panel {
+    display: none;
+}
+
+.drawer-panel.active {
+    display: block;
+    animation: drawerPanelIn 180ms cubic-bezier(.2, .85, .25, 1);
+}
+
+@keyframes drawerPanelIn {
+    from {
+        opacity: 0;
+        transform: translateX(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 드로어 내부 카드. 기능 단위별로 구획이 분명하게 보이는 영역 */
+.control-section {
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid var(--ui-card-border);
+    border-radius: 17px;
+    background: var(--ui-card);
+    box-shadow: 0 8px 22px rgba(12, 35, 52, 0.07);
+}
+
+.control-section h3 {
+    margin: 0 0 8px;
+    color: #112336;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.control-note {
+    margin: 0 0 11px;
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.endpoint-note {
+    margin-top: 10px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.button-row.action-row {
+    margin-top: 8px;
+}
+
+.control-drawer button {
+    padding: 9px 11px;
+    border: 1px solid #cbdce8;
+    border-radius: 12px;
+    background: #f8fbfd;
+    color: #1c3043;
+    cursor: pointer;
+    font-weight: 900;
+    transition: transform 130ms ease, background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.control-drawer button:hover {
+    transform: translateY(-1px);
+    border-color: #9cc7dc;
+    background: #eef8fc;
+}
+
+.control-drawer button.active {
+    background: linear-gradient(135deg, var(--ui-accent), var(--ui-accent-strong));
+    border-color: #074e74;
+    color: #ffffff;
+}
+
+.control-drawer button:disabled,
+.control-drawer input:disabled {
+    cursor: not-allowed;
+    opacity: 0.46;
+    filter: grayscale(0.35);
+}
+
+.control-drawer button:disabled:hover {
+    transform: none;
+    background: #f8fbfd;
+    border-color: #cbdce8;
+}
+
+.control-disabled {
+    position: relative;
+    opacity: 0.50;
+    filter: grayscale(0.25);
+}
+
+.control-disabled::after {
+    content: "OFF 상태에서는 설정 잠금";
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.toggle-grid button {
+    border-radius: 999px;
+}
+
+.control-drawer button.toggle-off.active {
+    background: #475569;
+    border-color: #334155;
+    color: #ffffff;
+}
+
+.control-drawer button.action-button {
+    border-style: dashed;
+    background: #ffffff;
+    color: #24475d;
+}
+
+.control-drawer button.action-button:hover {
+    background: #edf8ff;
+    border-color: #8bc6e5;
+}
+
+.stats-menu-list {
+    display: grid;
+    gap: 9px;
+}
+
+.stats-menu-list button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    border-radius: 15px;
+}
+
+.stats-menu-list button strong {
+    color: #132536;
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.stats-menu-list button span {
+    color: #66788a;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.stats-menu-list button::after {
+    content: "›";
+    color: #507187;
+    font-size: 20px;
+    font-weight: 950;
+}
+
+.stats-menu-list button.stats-menu-placeholder {
+    border-style: dashed;
+    background: #f7fafc;
+}
+
+/* 전체 ON/OFF 토글. 체크박스지만 카드형 조작부처럼 보이게 처리 */
+.bulk-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 11px;
+    padding: 11px 13px;
+    border: 1px solid #cde3ef;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f7fcff, #e9f7fc);
+    color: #1d3444;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.bulk-toggle input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ui-accent);
+}
+
+.bulk-toggle small {
+    display: block;
+    margin-top: 2px;
+    color: #657787;
+    font-weight: 700;
+}
+
+.control-slot {
+    display: contents;
+}
+
+.control-drawer .route-corridor-controls,
+.control-drawer .nm-circle-controls,
+.control-drawer .ship-zone-controls {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.control-drawer .route-corridor-controls {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.control-drawer .route-corridor-controls input,
+.control-drawer .nm-circle-controls input,
+.control-drawer .ship-zone-controls input {
+    width: 62px;
+}
+
+.control-drawer .route-corridor-controls input[type="color"],
+.control-drawer .nm-circle-controls input[type="color"],
+.control-drawer .ship-zone-controls input[type="color"] {
+    width: 40px;
+}
+
+.control-drawer .route-settings-fields input,
+.control-drawer .route-settings-fields input.alpha-input,
+.control-drawer .route-settings-fields input[type="color"] {
+    width: 100%;
+}
+
+/* 권역관리 통계 카드. 숫자만 빨리 읽히도록 대비를 높임 */
+.zone-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.zone-stat-card {
+    padding: 11px 12px;
+    border: 1px solid #d7e6ef;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f9fcff, #eef8f5);
+}
+
+.zone-stat-card span {
+    display: block;
+    color: #607080;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.zone-stat-card strong {
+    display: block;
+    margin-top: 4px;
+    color: #102536;
+    font-size: 21px;
+    font-weight: 950;
+}
+
+.zone-stat-card.primary {
+    border-color: #8bd8ca;
+    background: linear-gradient(135deg, #ecfff9, #eaf7ff);
+}
+
+.sea-radius-panel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2edf5;
+}
+
+.sea-radius-panel h4 {
+    margin: 0 0 7px;
+    color: #13212d;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* AIS 상세 팝업. 실시간 데이터 설명용으로 카드형 정보 구획 유지 */
+.ais-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+
+.ais-modal-backdrop.open {
+    display: flex;
+}
+
+.ais-modal {
+    width: min(520px, calc(100vw - 34px));
+    border: 1px solid rgba(148, 163, 184, 0.60);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 26px 80px rgba(15, 23, 42, 0.35);
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+.floating-ship-modal {
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.floating-ship-modal .ais-modal {
+    position: fixed;
+    margin: 0;
+}
+
+.ais-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px 15px;
+    border-bottom: 1px solid #dbe5ee;
+    background: linear-gradient(135deg, #fff8e7, #eef8ff);
+    cursor: move;
+    user-select: none;
+}
+
+.ais-modal.dragging {
+    cursor: move;
+    user-select: none;
+}
+
+.ais-modal-header small {
+    display: block;
+    margin-bottom: 4px;
+    color: #7c6a32;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+}
+
+.ais-modal-title {
+    margin: 0;
+    color: #12212f;
+    font-size: 18px;
+}
+
+.ais-modal-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 999px;
+    background: #e9eef4;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.ais-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    max-height: min(62vh, 620px);
+    padding: 16px 18px 18px;
+    overflow-y: auto;
+}
+
+.ais-detail-item {
+    padding: 10px 11px;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    background: #f8fbfd;
+}
+
+.ais-detail-item span {
+    display: block;
+    margin-bottom: 4px;
+    color: #607080;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.ais-detail-item strong {
+    display: block;
+    color: #172635;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.ais-detail-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.ais-detail-actions button,
+.track-history-actions button {
+    padding: 9px 13px;
+    border: 1px solid #b8d6e8;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0f6a99, #0a527a);
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 900;
+}
+
+.track-history-actions button:disabled {
+    cursor: wait;
+    opacity: 0.82;
+}
+
+.zone-stats-refresh-button.is-refreshing {
+    background: linear-gradient(135deg, #607080, #3b4b5a);
+}
+
+.zone-stats-refresh-button.is-refreshed {
+    background: linear-gradient(135deg, #138a5e, #0d6f4c);
+}
+
+.stats-updated-pulse {
+    animation: statsUpdatedPulse 0.62s ease-out;
+}
+
+@keyframes statsUpdatedPulse {
+    0% {
+        color: #ffffff;
+        background: #138a5e;
+        box-shadow: 0 0 0 0 rgba(19, 138, 94, 0.42);
+    }
+    100% {
+        color: inherit;
+        background: transparent;
+        box-shadow: 0 0 0 8px rgba(19, 138, 94, 0);
+    }
+}
+
+.ais-move-to-ship-button {
+    margin-right: auto;
+}
+
+.ship-track-modal {
+    width: min(760px, calc(100vw - 34px));
+}
+
+.zone-ship-stats-modal {
+    width: min(920px, calc(100vw - 34px));
+}
+
+.ship-track-subtitle {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ship-track-body {
+    max-height: min(66vh, 680px);
+    padding: 16px 18px 18px;
+    overflow-y: auto;
+}
+
+.zone-ship-stats-body {
+    max-height: min(66vh, 680px);
+    padding: 16px 18px 18px;
+    overflow-y: auto;
+}
+
+.zone-stats-overview {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.zone-stats-registry-note {
+    margin: 0 0 12px;
+    color: #607080;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.yeongil-cargo-detail-section {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+}
+
+.yeongil-cargo-detail-section h3 {
+    margin: 0 0 8px;
+    color: #14283a;
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.yeongil-cargo-detail-table {
+    width: 100%;
+}
+
+.yeongil-cargo-detail-empty {
+    grid-column: 1 / -1;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f4f8fb;
+    color: #607080;
+    font-size: 12px;
+}
+
+.zone-stats-overview div {
+    padding: 11px 12px;
+    border: 1px solid #d7e6ef;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f9fcff, #eef8f5);
+}
+
+.zone-stats-overview span {
+    display: block;
+    color: #607080;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.zone-stats-overview strong {
+    display: block;
+    margin-top: 4px;
+    color: #102536;
+    font-size: 21px;
+    font-weight: 950;
+}
+
+.zone-stats-section {
+    margin-bottom: 14px;
+    overflow-x: auto;
+}
+
+.zone-stats-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.zone-stats-section-head h3 {
+    margin: 0;
+    color: #14283a;
+    font-size: 14px;
+    font-weight: 950;
+}
+
+.zone-stats-section-head span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.zone-stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+    font-size: 12px;
+}
+
+.zone-stats-table th,
+.zone-stats-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #dfeaf2;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.zone-stats-table th:first-child,
+.zone-stats-table td:first-child {
+    text-align: left;
+}
+
+.zone-stats-table th {
+    background: #eaf4fa;
+    color: #30475c;
+    font-weight: 950;
+}
+
+.zone-stats-table td {
+    background: #fbfdff;
+    color: #183044;
+    font-weight: 850;
+}
+
+.zone-stats-table-wide {
+    min-width: 760px;
+}
+
+.zone-stats-table-grouped thead tr:first-child th[colspan] {
+    text-align: center;
+    border-bottom: 1px solid #d5e4ee;
+}
+
+.zone-stats-table-grouped thead tr:nth-child(2) th {
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.zone-ship-extra-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid #d7e6ef;
+    border-radius: 14px;
+    background: #f8fbfd;
+    color: #405468;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.zone-ship-extra-row strong {
+    color: #102536;
+    font-size: 16px;
+    font-weight: 950;
+}
+
+.zone-ship-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.zone-ship-category-card {
+    display: grid;
+    gap: 6px;
+    padding: 11px 12px;
+    border: 1px solid #dce7ef;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f9fcff, #eef8fc);
+}
+
+.zone-ship-category-card h3 {
+    margin: 0 0 2px;
+    color: #132536;
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.zone-ship-category-card span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    color: #607080;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.zone-ship-category-card strong {
+    color: #102536;
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.track-empty {
+    padding: 18px;
+    border: 1px dashed #bdd7e8;
+    border-radius: 15px;
+    background: #f8fbfd;
+    color: #536575;
+    font-weight: 800;
+}
+
+.track-history-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.track-history-summary div {
+    padding: 11px 12px;
+    border: 1px solid #d7e6ef;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f8fcff, #eef8f5);
+}
+
+.track-history-summary span {
+    display: block;
+    color: #607080;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.track-history-summary strong {
+    display: block;
+    margin-top: 4px;
+    color: #102536;
+    font-size: 16px;
+    font-weight: 950;
+}
+
+.track-history-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.track-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+    font-size: 12px;
+}
+
+.track-history-table th,
+.track-history-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #dfeaf2;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.track-history-table th {
+    background: #eaf4fa;
+    color: #30475c;
+    font-weight: 950;
+}
+
+.track-history-table th:nth-child(2),
+.track-history-table td:nth-child(2) {
+    text-align: left;
+}
+
+#vmap {
+    width: 100%;
+    height: calc(100vh - var(--toolbar-height));
+}
+
+#hint {
+    max-width: 860px;
+    color: #444;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* 작은 화면 대응. 발표 노트북/낮은 해상도에서 드로어가 하단 문구를 가리지 않게 조정 */
+@media (max-width: 760px) {
+    :root {
+        --toolbar-height: 96px;
+    }
+
+    #toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 9px 12px;
+    }
+
+    .toolbar-brand {
+        min-width: 0;
+    }
+
+    .toolbar-nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+
+    .toolbar-nav button {
+        min-width: 78px;
+        padding: 8px 13px;
+        white-space: nowrap;
+    }
+
+    .control-drawer {
+        top: calc(var(--toolbar-height) + 8px);
+        left: 8px;
+        bottom: var(--footer-safe-area);
+        width: calc(100vw - 16px);
+    }
+
+    .zone-ship-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

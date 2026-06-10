@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "Yeongilman exit TSS to safe zone route",
+    "version": "2026-06-09",
+    "coordinate_order": "longitude, latitude",
+    "warning": "Visual guideline only. Not for navigation.",
+    "description": "Guide route from the Yeongilman exit TSS toward the offshore safe zone."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "route_group": "yeongil_exit_tss_safe_zone",
+        "route_name": "YEONGIL_EXIT_TSS_TO_SAFE_ZONE",
+        "display_name": "퇴항 TSS → 안전구역",
+        "description": "Guide route from Yeongilman exit traffic separation scheme toward the safe zone.",
+        "label_coordinate": [129.45839, 36.13795],
+        "color": "#39d98a",
+        "width": 5,
+        "dash": false,
+        "waypoint_labels": [
+          "퇴항 TSS",
+          "안전구역 방향"
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [129.4635220, 36.1481159],
+          [129.4706742, 36.1532117],
+          [129.4799941, 36.1542290]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"source":"Natural Earth 10m ocean","chunk_id":"ne_ocean_0230"},"geometry":{"type":"Polygon","coordinates":[[[-50.0,30.0],[-50.0,40.0],[-40.0,40.0],[-40.0,30.0],[-50.0,30.0]]]}}]}

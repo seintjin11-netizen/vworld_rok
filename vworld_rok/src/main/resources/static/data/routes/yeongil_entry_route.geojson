@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "Yeongilman entry route - Damupo beach to TSS",
+    "version": "2026-06-08",
+    "coordinate_order": "longitude, latitude",
+    "warning": "Visual guideline only. Not for navigation.",
+    "description": "Representative approach from Damupo beach offshore point to Yeongilman traffic separation scheme junction. The former tight waypoint at 129.482334, 36.078503 is omitted to leave room for the ship waiting zone."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "route_group": "yeongil_entry",
+        "route_name": "YEONGIL_ENTRY_DAMUPO_TSS",
+        "display_name": "다무포 진입 → 통항분리",
+        "description": "Damupo beach offshore entry via Homigot north sea toward Yeongilman TSS junction area.",
+        "label_coordinate": [129.565, 36.062],
+        "color": "#ff9f1a",
+        "width": 5,
+        "dash": false,
+        "waypoint_labels": [
+          "다무포 해수욕장 입구",
+          "다무포 해수욕장 앞",
+          "호미곶 동쪽 바다",
+          "호미곶 북쪽 바다",
+          "선박 대기 구역 합류" 
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [129.6218, 36.0260],
+		  [129.5980, 36.0440],
+		  [129.593812 , 36.082461],
+		  [129.5518311, 36.0901856],
+		  [129.5077045, 36.082504]
+        ]
+      }
+    }
+  ]
+}

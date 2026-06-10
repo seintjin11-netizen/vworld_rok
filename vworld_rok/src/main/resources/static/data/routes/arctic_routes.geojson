@@ -1,0 +1,168 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "Arctic routes for VWorld/Cesium display",
+    "version": "2026-05-06",
+    "coordinate_order": "longitude, latitude",
+    "warning": "Display/reference skeleton only. Not for navigation. Most Arctic routes are conceptual corridors or route families, not officially published continuous WGS84 centerlines.",
+    "basis": "Representative nodes supplied from the Arctic route research summary, plus existing Korea/West-Pacific display extensions where useful."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "arctic_group": "nsr",
+        "route_name": "NEP_NSR_Representative_Skeleton",
+        "display_name": "NEP / NSR representative route",
+        "description": "Representative Northeast Passage / Northern Sea Route skeleton. Western and Bering gate nodes follow the supplied report, with extra offshore display waypoints added to avoid drawing over land in VWorld/Cesium. Korea/West-Pacific tail is a display extension, not an official routeing line.",
+        "officiality": "mixed: representative conceptual corridor with selected published reference nodes",
+        "coordinate_role": "display_skeleton",
+        "data_quality": "representative_not_navigation",
+        "route_set_summary": "NEP is the wider Eurasian coastal concept. NSR is the Russian-managed core. Strait options include Kara Gates, Yugorskiy Shar, Matochkin Shar, Vilkitsky, Shokalsky, Dmitry Laptev, Sannikov, Long Strait, De Long Strait, and Bering Strait.",
+        "label_coordinate": [145.000000, 74.200000],
+        "color": "#ff2d2d",
+        "width": 4,
+        "dash": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [33.050000, 68.970000],
+          [32.073056, 70.274708],
+          [35.000000, 72.464167],
+          [40.000000, 70.600000],
+          [52.000000, 70.100000],
+          [58.067368, 70.476586],
+          [70.782162, 73.513838],
+          [73.304939, 73.592669],
+          [84.000000, 74.800000],
+          [100.500000, 76.900000],
+          [104.170827, 77.730175],
+          [124.000000, 75.200000],
+          [145.000000, 74.200000],
+          [162.000000, 72.000000],
+          [177.501824, 70.407912],
+          [-169.327089, 66.186308],
+          [-168.973333, 65.000000],
+          [-168.405167, 63.273270],
+          [-170.000000, 62.000000],
+          [-179.731227, 58.357812],
+          [165.499875, 47.957098],
+          [150.441636, 48.564069],
+          [144.926547, 45.669346],
+          [140.936807, 45.641954],
+          [129.070000, 35.100000]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "arctic_group": "nwp",
+        "route_name": "NWP_Representative_Skeleton",
+        "display_name": "NWP representative route",
+        "description": "Representative Northwest Passage skeleton. NWP is a route family, not one official centerline. This line combines supplied report nodes with the existing deep-water Canadian archipelago display axis.",
+        "officiality": "conceptual route family",
+        "coordinate_role": "display_skeleton",
+        "data_quality": "representative_not_navigation",
+        "route_set_summary": "AMSA/PAME-style NWP route family includes R1 Lancaster Sound-Barrow Strait-Viscount Melville Sound-Prince of Wales Strait-Amundsen Gulf; R2 via M'Clure Strait; R3 via Peel/Franklin/Larsen/Victoria/Queen Maud/Dease/Coronation/Dolphin and Union; R4 via James Ross/Rae/Simpson; R5 via Prince Regent Inlet/Bellot; R6 via Hudson Strait/Foxe/Fury and Hecla/Gulf of Boothia/Bellot.",
+        "label_coordinate": [-105.000000, 74.500000],
+        "color": "#3498db",
+        "width": 4,
+        "dash": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-43.000000, 59.500000],
+          [-57.750000, 65.000000],
+          [-68.000000, 74.000000],
+          [-85.000000, 74.500000],
+          [-95.000000, 74.500000],
+          [-110.000000, 74.500000],
+          [-125.000000, 74.500000],
+          [-140.000000, 71.000000],
+          [-156.700000, 71.300000],
+          [-168.846749, 69.033370],
+          [-168.973333, 65.000000],
+          [170.200000, 54.816667],
+          [159.000000, 50.083333],
+          [156.588383, 48.085154],
+          [150.441636, 48.564069],
+          [144.926547, 45.669346],
+          [140.936807, 45.641954],
+          [129.070000, 35.100000]
+          
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "arctic_group": "tsr",
+        "route_name": "TSR_Transpolar_Representative_Skeleton",
+        "display_name": "TSR representative route",
+        "description": "Representative Transpolar Sea Route skeleton across the central Arctic. This is a conceptual future corridor; no official operational centerline is implied. The Atlantic approach is intentionally routed through the Fram/central Arctic side to avoid crossing Greenland's land ice in the display.",
+        "officiality": "low: conceptual future trans-Arctic corridor",
+        "coordinate_role": "display_skeleton",
+        "data_quality": "representative_not_navigation",
+        "label_coordinate": [80.000000, 88.000000],
+        "color": "#9b59b6",
+        "width": 3,
+        "dash": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [0.000000, 70.000000],
+          [8.000000, 76.000000],
+          [5.589976, 79.863337],
+          [25.000000, 83.000000],
+          [80.000000, 88.000000],
+          [150.000000, 84.000000],
+          [175.000000, 78.000000],
+          [-175.000000, 72.000000],
+          [-170.000000, 68.000000],
+          [-168.973333, 65.000000],
+          [-170.000000, 62.000000],
+          [-173.000000, 58.000000],
+          [179.000000, 54.500000],
+          [170.200000, 54.816667],
+          [159.000000, 50.083333],
+		  [156.588383, 48.085154],
+          [150.441636, 48.564069],
+          [144.926547, 45.669346],
+          [140.936807, 45.641954],
+          [129.070000, 35.100000]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "arctic_group": "abr",
+        "route_name": "ABR_Arctic_Bridge_Concept",
+        "display_name": "ABR conceptual route",
+        "description": "Conceptual Arctic Bridge corridor between Murmansk and Churchill. Public sources confirm the corridor concept, but not a published official navigation centerline.",
+        "officiality": "low: conceptual trade corridor",
+        "coordinate_role": "display_skeleton",
+        "data_quality": "representative_not_navigation",
+        "label_coordinate": [-43.000000, 59.500000],
+        "color": "#2ecc71",
+        "width": 3,
+        "dash": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [33.050000, 68.970000],
+          [-5.000000, 72.000000],
+          [-43.000000, 59.500000],
+          [-64.500000, 61.500000],
+          [-80.000000, 63.000000],
+          [-94.180000, 58.770000]
+        ]
+      }
+    }
+  ]
+}

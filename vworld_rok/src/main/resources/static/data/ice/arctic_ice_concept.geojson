@@ -1,0 +1,127 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "Arctic conceptual ice zones (display only)",
+    "version": "2026-05-20",
+    "warning": "NOT sea-ice analysis data. Conceptual overlay for prototype demos only. Not for navigation.",
+    "coordinate_order": "longitude, latitude"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "central_arctic_pack",
+        "name": "Central Arctic pack (concept)",
+        "note": "Representative multi-year ice / central basin concept"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-120.0, 82.0],
+            [-60.0, 84.5],
+            [0.0, 85.5],
+            [60.0, 84.5],
+            [120.0, 83.0],
+            [160.0, 82.0],
+            [160.0, 89.5],
+            [120.0, 89.8],
+            [60.0, 89.9],
+            [0.0, 89.9],
+            [-60.0, 89.8],
+            [-120.0, 89.5],
+            [-120.0, 82.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kara_laptev_shelf",
+        "name": "Kara / Laptev shelf ice (concept)",
+        "note": "NSR western shelf ice concept"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [55.0, 72.0],
+            [95.0, 71.0],
+            [145.0, 73.5],
+            [145.0, 78.5],
+            [95.0, 79.0],
+            [55.0, 77.0],
+            [55.0, 72.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "beaufort_chukchi",
+        "name": "Beaufort / Chukchi (concept)",
+        "note": "NWP approach ice concept"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-170.0, 70.0],
+            [-130.0, 69.5],
+            [-95.0, 71.0],
+            [-95.0, 76.0],
+            [-130.0, 77.5],
+            [-170.0, 76.0],
+            [-170.0, 70.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "baffin_labrador",
+        "name": "Baffin / Labrador (concept)",
+        "note": "Northwest Atlantic ice edge concept"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-75.0, 66.0],
+            [-55.0, 65.5],
+            [-40.0, 67.0],
+            [-40.0, 72.0],
+            [-55.0, 73.5],
+            [-75.0, 72.0],
+            [-75.0, 66.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bering_gate",
+        "name": "Bering gate ice (concept)",
+        "note": "Seasonal ice near Bering Strait concept"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [168.0, 64.0],
+            [180.0, 63.5],
+            [-172.0, 64.0],
+            [-172.0, 68.5],
+            [180.0, 69.0],
+            [168.0, 68.0],
+            [168.0, 64.0]
+          ]
+        ]
+      }
+    }
+  ]
+}

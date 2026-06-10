@@ -1,0 +1,61 @@
+/* ==========================================================================
+   ICE CONCEPT MODULE (standalone)
+   삭제: ice-concept.css + index.jsp ICE-CONCEPT 블록 + ice-concept.js
+   ========================================================================== */
+
+.ice-concept-section {
+    margin-top: 4px;
+}
+
+.ice-concept-section .control-note.ice-concept-disclaimer {
+    color: #5a7188;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+#iceConceptControls.ice-concept-controls {
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(173, 194, 211, 0.58);
+    background: rgba(255, 255, 255, 0.92);
+}
+
+#iceConceptControls.ice-concept-controls.active {
+    display: flex;
+}
+
+#iceConceptControls.ice-concept-controls.control-disabled {
+    opacity: 0.62;
+}
+
+#iceConceptControls.ice-concept-controls strong {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #0a557f;
+}
+
+#iceConceptControls.ice-concept-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #334155;
+}
+
+#iceConceptControls input#iceConceptAlpha {
+    width: 64px;
+}
+
+#iceConceptControls input#iceConceptColor {
+    width: 42px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid rgba(132, 157, 178, 0.45);
+    border-radius: 6px;
+    background: transparent;
+}
